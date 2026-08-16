@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MariaMatch ❤️</title>
+    <title>MariaMatch ❤️ - Criar conta</title>
 
     <style>
         * {
@@ -14,128 +14,739 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ff4f81, #ff8fab);
             min-height: 100vh;
-            color: white;
+            background: linear-gradient(135deg, #ff3d78, #ff8fab);
+            padding: 20px;
         }
 
-        header {
-            text-align: center;
-            padding: 35px 20px 20px;
-        }
-
-        header h1 {
-            font-size: 42px;
-        }
-
-        header p {
-            margin-top: 8px;
-            font-size: 17px;
-        }
-
-        .card {
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
             background: white;
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.25);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo h1 {
+            color: #ff3d78;
+            font-size: 38px;
+        }
+
+        .logo p {
+            color: #777;
+            margin-top: 7px;
+        }
+
+        h2 {
+            text-align: center;
             color: #333;
-            width: 90%;
-            max-width: 380px;
-            margin: 30px auto;
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            margin-bottom: 25px;
         }
 
-        .foto {
-            height: 330px;
-            background: linear-gradient(135deg, #ffd1dc, #ff7096);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 90px;
+        .campo {
+            margin-bottom: 17px;
         }
 
-        .info {
-            padding: 22px;
+        .campo label {
+            display: block;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 7px;
         }
 
-        .info h2 {
-            font-size: 27px;
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 13px;
+            padding: 14px;
+            font-size: 16px;
+            outline: none;
+            background: white;
         }
 
-        .info p {
-            margin-top: 10px;
-            color: #666;
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: #ff3d78;
         }
 
-        .botoes {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            padding: 0 20px 25px;
+        .campo textarea {
+            resize: vertical;
+            min-height: 110px;
         }
 
-        button {
-            border: none;
+        .foto-area {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .foto-preview {
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
-            width: 65px;
-            height: 65px;
-            font-size: 28px;
+            background: #ffe1ea;
+            margin: 0 auto 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 4px solid #ff8fab;
+            color: #ff3d78;
+            font-size: 45px;
+        }
+
+        .foto-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .foto-input {
+            display: none;
+        }
+
+        .foto-botao {
+            display: inline-block;
+            background: #fff0f4;
+            color: #ff3d78;
+            border: 1px solid #ff8fab;
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .interesses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .interesse {
+            border: 1px solid #ddd;
+            background: white;
+            color: #555;
+            padding: 9px 13px;
+            border-radius: 20px;
             cursor: pointer;
         }
 
-        .recusar {
-            background: #eee;
-        }
-
-        .curtir {
-            background: #ff3f78;
+        .interesse.selecionado {
+            background: #ff3d78;
             color: white;
+            border-color: #ff3d78;
         }
 
-        footer {
+        .termos {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin: 20px 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .botao {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background: #ff3d78;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .mensagem {
+            display: none;
+            padding: 13px;
+            border-radius: 12px;
+            margin-bottom: 18px;
             text-align: center;
-            padding: 20px;
-            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #ffe5e5;
+            color: #d62828;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            background: #e4ffe9;
+            color: #16833a;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+
+        .login span {
+            color: #ff3d78;
+            font-weight: bold;
+        }
+
+        .rodape {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 22px;
         }
     </style>
 </head>
 
 <body>
 
-    <header>
+<div class="container">
+
+    <div class="logo">
         <h1>MariaMatch ❤️</h1>
         <p>Encontre alguém especial.</p>
-    </header>
-
-    <div class="card">
-        <div class="foto">
-            👩🏻
-        </div>
-
-        <div class="info">
-            <h2>Maria, 22</h2>
-            <p>📍 São Paulo</p>
-            <p>Gosto de música, filmes e conhecer pessoas novas. ❤️</p>
-        </div>
-
-        <div class="botoes">
-            <button class="recusar" onclick="passar()">❌</button>
-            <button class="curtir" onclick="curtir()">❤️</button>
-        </div>
     </div>
 
-    <footer>
-        © 2026 MariaMatch
-    </footer>
+    <h2>Crie seu perfil</h2>
 
-    <script>
-        function curtir() {
-            alert("❤️ Você curtiu o perfil!");
-        }
+    <div id="mensagem" class="mensagem"></div>
 
-        function passar() {
-            alert("Perfil passado!");
-        }
-    </script>
+    <form id="cadastroForm">
+
+        <div class="foto-area">
+            <div class="foto-preview" id="fotoPreview">👤</div>
+
+            <label for="foto" class="foto-botao">
+                📷 Escolher foto
+            </label>
+
+            <input
+                class="foto-input"
+                type="file"
+                id="foto"
+                accept="image/*"
+            >
+        </div>
+
+        <div class="campo">
+            <label for="nome">Nome</label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Como você se chama?"
+                maxlength="50"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="idade">Idade</label>
+
+            <input
+                type="number"
+                id="idade"
+                placeholder="Sua idade"
+                min="18"
+                max="100"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="estado">Estado</label>
+
+            <select id="estado" required>
+                <option value="">Selecione seu estado</option>
+                <option value="AC">Acre</option>
+                <option value="AL">Alagoas</option>
+                <option value="AP">Amapá</option>
+                <option value="AM">Amazonas</option>
+                <option value="BA">Bahia</option>
+                <option value="CE">Ceará</option>
+                <option value="DF">Distrito Federal</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="GO">Goiás</option>
+                <option value="MA">Maranhão</option>
+                <option value="MT">Mato Grosso</option>
+                <option value="MS">Mato Grosso do Sul</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="PA">Pará</option>
+                <option value="PB">Paraíba</option>
+                <option value="PR">Paraná</option>
+                <option value="PE">Pernambuco</option>
+                <option value="PI">Piauí</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="RN">Rio Grande do Norte</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="RO">Rondônia</option>
+                <option value="RR">Roraima</option>
+                <option value="SC">Santa Catarina</option>
+                <option value="SP">São Paulo</option>
+                <option value="SE">Sergipe</option>
+                <option value="TO">Tocantins</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="cidade">Cidade</label>
+
+            <select id="cidade" required disabled>
+                <option value="">Primeiro escolha o estado</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="email">E-mail</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="seuemail@email.com"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="senha">Senha</label>
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Crie uma senha"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="confirmarSenha">Confirmar senha</label>
+
+            <input
+                type="password"
+                id="confirmarSenha"
+                placeholder="Digite a senha novamente"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="descricao">Sobre você</label>
+
+            <textarea
+                id="descricao"
+                maxlength="300"
+                placeholder="Conte um pouco sobre você..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Seus interesses</label>
+
+            <div class="interesses">
+
+                <button type="button" class="interesse">🎵 Música</button>
+                <button type="button" class="interesse">🎬 Filmes</button>
+                <button type="button" class="interesse">🎮 Jogos</button>
+                <button type="button" class="interesse">⚽ Esportes</button>
+                <button type="button" class="interesse">✈️ Viagens</button>
+                <button type="button" class="interesse">🍔 Gastronomia</button>
+                <button type="button" class="interesse">📚 Livros</button>
+                <button type="button" class="interesse">🐶 Animais</button>
+                <button type="button" class="interesse">🎨 Arte</button>
+                <button type="button" class="interesse">💪 Academia</button>
+
+            </div>
+        </div>
+
+        <div class="termos">
+
+            <input type="checkbox" id="termos" required>
+
+            <label for="termos">
+                Confirmo que tenho 18 anos ou mais e aceito
+                os termos de uso e a política de privacidade
+                do MariaMatch.
+            </label>
+
+        </div>
+
+        <button type="submit" class="botao">
+            Criar minha conta ❤️
+        </button>
+
+    </form>
+
+    <div class="login">
+        Já possui uma conta?
+        <span>Entrar</span>
+    </div>
+
+    <div class="rodape">
+        MariaMatch ❤️<br>
+        Conectando pessoas de forma especial.
+    </div>
+
+</div>
+
+<script>
+
+const cidades = {
+
+    SP: [
+        "São Paulo",
+        "Santos",
+        "Campinas",
+        "São José dos Campos",
+        "Sorocaba",
+        "Ribeirão Preto",
+        "São Vicente",
+        "Guarulhos",
+        "Osasco",
+        "Bauru"
+    ],
+
+    RJ: [
+        "Rio de Janeiro",
+        "Niterói",
+        "São Gonçalo",
+        "Duque de Caxias",
+        "Nova Iguaçu",
+        "Petrópolis",
+        "Volta Redonda",
+        "Cabo Frio"
+    ],
+
+    MG: [
+        "Belo Horizonte",
+        "Uberlândia",
+        "Contagem",
+        "Juiz de Fora",
+        "Betim",
+        "Montes Claros",
+        "Uberaba"
+    ],
+
+    PR: [
+        "Curitiba",
+        "Londrina",
+        "Maringá",
+        "Ponta Grossa",
+        "Cascavel",
+        "Foz do Iguaçu"
+    ],
+
+    SC: [
+        "Florianópolis",
+        "Joinville",
+        "Blumenau",
+        "São José",
+        "Itajaí",
+        "Chapecó"
+    ],
+
+    RS: [
+        "Porto Alegre",
+        "Caxias do Sul",
+        "Canoas",
+        "Pelotas",
+        "Santa Maria",
+        "Gramado"
+    ],
+
+    BA: [
+        "Salvador",
+        "Feira de Santana",
+        "Vitória da Conquista",
+        "Camaçari",
+        "Ilhéus",
+        "Porto Seguro"
+    ],
+
+    PE: [
+        "Recife",
+        "Olinda",
+        "Caruaru",
+        "Petrolina",
+        "Ipojuca"
+    ],
+
+    CE: [
+        "Fortaleza",
+        "Caucaia",
+        "Juazeiro do Norte",
+        "Sobral",
+        "Maracanaú"
+    ],
+
+    GO: [
+        "Goiânia",
+        "Aparecida de Goiânia",
+        "Anápolis",
+        "Rio Verde"
+    ],
+
+    ES: [
+        "Vitória",
+        "Vila Velha",
+        "Serra",
+        "Cariacica",
+        "Guarapari"
+    ],
+
+    PA: [
+        "Belém",
+        "Ananindeua",
+        "Santarém",
+        "Marabá"
+    ],
+
+    AM: [
+        "Manaus",
+        "Parintins",
+        "Itacoatiara",
+        "Manacapuru"
+    ],
+
+    MA: [
+        "São Luís",
+        "Imperatriz",
+        "Caxias",
+        "Timon"
+    ],
+
+    PB: [
+        "João Pessoa",
+        "Campina Grande",
+        "Santa Rita",
+        "Patos"
+    ],
+
+    RN: [
+        "Natal",
+        "Mossoró",
+        "Parnamirim",
+        "Caicó"
+    ],
+
+    AL: [
+        "Maceió",
+        "Arapiraca",
+        "Rio Largo",
+        "Palmeira dos Índios"
+    ],
+
+    PI: [
+        "Teresina",
+        "Parnaíba",
+        "Picos",
+        "Piripiri"
+    ],
+
+    SE: [
+        "Aracaju",
+        "Nossa Senhora do Socorro",
+        "Lagarto",
+        "Itabaiana"
+    ],
+
+    MT: [
+        "Cuiabá",
+        "Várzea Grande",
+        "Rondonópolis",
+        "Sinop"
+    ],
+
+    MS: [
+        "Campo Grande",
+        "Dourados",
+        "Três Lagoas",
+        "Corumbá"
+    ],
+
+    RO: [
+        "Porto Velho",
+        "Ji-Paraná",
+        "Ariquemes",
+        "Vilhena"
+    ],
+
+    AC: [
+        "Rio Branco",
+        "Cruzeiro do Sul",
+        "Sena Madureira"
+    ],
+
+    AP: [
+        "Macapá",
+        "Santana",
+        "Laranjal do Jari"
+    ],
+
+    RR: [
+        "Boa Vista",
+        "Rorainópolis",
+        "Caracaraí"
+    ],
+
+    TO: [
+        "Palmas",
+        "Araguaína",
+        "Gurupi",
+        "Porto Nacional"
+    ],
+
+    DF: [
+        "Brasília"
+    ]
+
+};
+
+
+document.getElementById("estado").addEventListener("change", function () {
+
+    const estado = this.value;
+
+    const cidade = document.getElementById("cidade");
+
+    cidade.innerHTML = "";
+
+    if (!estado) {
+
+        cidade.disabled = true;
+
+        cidade.innerHTML =
+            '<option value="">Primeiro escolha o estado</option>';
+
+        return;
+    }
+
+    cidade.disabled = false;
+
+    cidade.innerHTML =
+        '<option value="">Selecione sua cidade</option>';
+
+    cidades[estado].forEach(function (nome) {
+
+        const option = document.createElement("option");
+
+        option.value = nome;
+        option.textContent = nome;
+
+        cidade.appendChild(option);
+
+    });
+
+});
+
+
+document.getElementById("foto").addEventListener("change", function () {
+
+    const arquivo = this.files[0];
+
+    if (!arquivo) return;
+
+    if (!arquivo.type.startsWith("image/")) {
+
+        alert("Escolha uma imagem válida.");
+
+        this.value = "";
+
+        return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = function (evento) {
+
+        document.getElementById("fotoPreview").innerHTML =
+            `<img src="${evento.target.result}" alt="Foto de perfil">`;
+
+    };
+
+    leitor.readAsDataURL(arquivo);
+
+});
+
+
+document.querySelectorAll(".interesse").forEach(function (botao) {
+
+    botao.addEventListener("click", function () {
+
+        this.classList.toggle("selecionado");
+
+    });
+
+});
+
+
+document.getElementById("cadastroForm").addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const idade =
+        Number(document.getElementById("idade").value);
+
+    const senha =
+        document.getElementById("senha").value;
+
+    const confirmarSenha =
+        document.getElementById("confirmarSenha").value;
+
+    const interesses =
+        document.querySelectorAll(".interesse.selecionado");
+
+
+    if (idade < 18) {
+
+        alert("O MariaMatch é destinado apenas para pessoas com 18 anos ou mais.");
+
+        return;
+    }
+
+
+    if (senha.length < 8) {
+
+        alert("A senha precisa ter pelo menos 8 caracteres.");
+
+        return;
+    }
+
+
+    if (senha !== confirmarSenha) {
+
+        alert("As senhas não são iguais.");
+
+        return;
+    }
+
+
+    if (interesses.length === 0) {
+
+        alert("Escolha pelo menos um interesse.");
+
+        return;
+    }
+
+
+    alert("Cadastro preenchido com sucesso! ❤️");
+
+});
+
+</script>
 
 </body>
-</html>
+    </html>
